@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-03T03:59:18.680860Z",
+  "_captured_run_id": "r_6f76a969fdcd4c94b15ffe236438438d",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.CALCONTRAT04 has 3 observations and 197 variables.",
+    "NOTE: The data set WORK.CALENDAR04_7 has 3 observations and 395 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable check in the DROP, KEEP, or RENAME list has never been referenced.",
+      "The variable tape in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

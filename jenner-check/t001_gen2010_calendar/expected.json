@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-03T03:59:17.258894Z",
+  "_captured_run_id": "r_a771e8f58b32424d940da710000ee8dc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PREPARATION10 has 13 observations and 25 variables.",
+    "NOTE: The data set WORK.CALCONTRAT10 has 3 observations and 197 variables.",
+    "NOTE: The data set WORK.CALENDAR10_7 has 3 observations and 396 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,2313 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the classified Generation 2010 table: 8 classes, 98 monthly situations cr1-cr98 */
+4          libname basesortie "." ;
+NOTE: Library BASESORTIE assigned path=..
+5
+6          data basesortie.laclassifg10 ;
+7            length ident $ 8 gener $ 2 ;
+8            array cr(98) cr1-cr98 ;
+9            gener = "10" ;
+10           do n = 1 to 40 ;
+11             ident = cats("C", put(n, z7.)) ;
+12             class8 = mod(n, 8) + 1 ;
+13             class1 = 1 ;
+14             pondefcomp7 = 50 + mod(n * 7, 31) ;
+15             do i = 1 to 98 ;
+16               if i <= 6 then cr(i) = 0 ;
+17               else if class8 in (1, 3) then cr(i) = 1 ;
+18               else if class8 = 2 then cr(i) = 2 ;
+19               else if class8 = 4 then cr(i) = 4 ;
+20               else if class8 in (6, 7) then cr(i) = 3 ;
+21               else cr(i) = 5 ;
+22             end ;
+23             output ;
+24           end ;
+25           drop n i ;
+26         run ;
+NOTE: DATA BASESORTIE.LACLASSIFG10
+
+
+NOTE: The data set BASESORTIE.LACLASSIFG10 has 40 observations and 103 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         proc format;
+29         value sit1b_f
+30         0 = "form ini"
+31         1 = "EDI"
+32         2 = "EDD"
+33         3 = "Form Repetu"
+34         4 = "chomdu"
+35         5 = "inact"
+36         ;
+37         run ;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT sit1b_f defined (6 ranges).
+38
+39         /* Macro pour créer les chronogrammes */
+40         %macro chrono(base,N) ;
+41
+42         data finalsur&N; set _null_;run;
+43
+44         %do j=1 %to &N ;
+45         data extrait&j ; set &base (where=((class&N = &j))) ;
+46         run ;
+47
+48         data fusion&j ; set _null_ ; run ;
+49         data fusion&j ; situ=0;
+50         run ;
+51
+52         %do i=1 %to 98 ;
+53         proc freq data = extrait&j ;
+54         tables cr&i / missing list nofreq nocum out=out&i ;
+55         weight pondefcomp7;
+56         title " ensemble" ;
+57
+58         data t&i ;
+59         set out&i (keep = cr&i percent) ;
+60         rename  percent = mois&i
+61                 cr&i = situ ;
+62         run;
+63
+64         data fusion&j ;
+65         merge fusion&j t&i; by situ;
+66         format situ sit1b_f.;
+67         run;
+68         %end ;
+69
+70         data classe&j.sur&N ;
+71         length situation $20 ;
+72         set fusion&j ;
+73         situation=compress('CL')!!compress(&j.)!!put(situ,sit1b_f.);
+74         drop situ;
+75         run ;
+76         %end ;
+77
+78         %do p=1 %to &N ;
+79         data finalsur&N ; set finalsur&N classe&p.sur&N ; run ;
+80         %end ;
+81
+82         %mend ;
+83
+84         /* chronogramme sur l ensemble de la population (class1=1) */
+85         %chrono(basesortie.laclassifg10,1) ;
+NOTE: DATA WORK.FINALSUR1
+
+
+NOTE: The data set WORK.FINALSUR1 has 0 observations and 0 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.EXTRAIT1
+
+
+NOTE: There were 40 observations read from the data set BASESORTIE.LACLASSIFG10.
+      WHERE class1=1;
+NOTE: The data set WORK.EXTRAIT1 has 40 observations and 103 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: The data set WORK.FUSION1 has 0 observations and 0 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: The data set WORK.FUSION1 has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT1 has 1 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T1
+
+
+NOTE: There were 1 observations read from the data set WORK.OUT1.
+NOTE: The data set WORK.T1 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 1 observations read from the data set WORK.T1.
+NOTE: The data set WORK.FUSION1 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT2 has 1 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T2
+
+
+NOTE: There were 1 observations read from the data set WORK.OUT2.
+NOTE: The data set WORK.T2 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 1 observations read from the data set WORK.T2.
+NOTE: The data set WORK.FUSION1 has 1 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT3 has 1 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T3
+
+
+NOTE: There were 1 observations read from the data set WORK.OUT3.
+NOTE: The data set WORK.T3 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 1 observations read from the data set WORK.T3.
+NOTE: The data set WORK.FUSION1 has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT4 has 1 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T4
+
+
+NOTE: There were 1 observations read from the data set WORK.OUT4.
+NOTE: The data set WORK.T4 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 1 observations read from the data set WORK.T4.
+NOTE: The data set WORK.FUSION1 has 1 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT5 has 1 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T5
+
+
+NOTE: There were 1 observations read from the data set WORK.OUT5.
+NOTE: The data set WORK.T5 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 1 observations read from the data set WORK.T5.
+NOTE: The data set WORK.FUSION1 has 1 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT6 has 1 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T6
+
+
+NOTE: There were 1 observations read from the data set WORK.OUT6.
+NOTE: The data set WORK.T6 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 1 observations read from the data set WORK.T6.
+NOTE: The data set WORK.FUSION1 has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT7 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T7
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT7.
+NOTE: The data set WORK.T7 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 1 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T7.
+NOTE: The data set WORK.FUSION1 has 6 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT8 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T8
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT8.
+NOTE: The data set WORK.T8 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T8.
+NOTE: The data set WORK.FUSION1 has 6 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT9 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T9
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT9.
+NOTE: The data set WORK.T9 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T9.
+NOTE: The data set WORK.FUSION1 has 6 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT10 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T10
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT10.
+NOTE: The data set WORK.T10 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T10.
+NOTE: The data set WORK.FUSION1 has 6 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT11 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T11
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT11.
+NOTE: The data set WORK.T11 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T11.
+NOTE: The data set WORK.FUSION1 has 6 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT12 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T12
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT12.
+NOTE: The data set WORK.T12 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T12.
+NOTE: The data set WORK.FUSION1 has 6 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT13 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T13
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT13.
+NOTE: The data set WORK.T13 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T13.
+NOTE: The data set WORK.FUSION1 has 6 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT14 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T14
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT14.
+NOTE: The data set WORK.T14 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T14.
+NOTE: The data set WORK.FUSION1 has 6 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT15 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T15
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT15.
+NOTE: The data set WORK.T15 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T15.
+NOTE: The data set WORK.FUSION1 has 6 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT16 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T16
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT16.
+NOTE: The data set WORK.T16 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T16.
+NOTE: The data set WORK.FUSION1 has 6 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT17 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T17
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT17.
+NOTE: The data set WORK.T17 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T17.
+NOTE: The data set WORK.FUSION1 has 6 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT18 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T18
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT18.
+NOTE: The data set WORK.T18 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T18.
+NOTE: The data set WORK.FUSION1 has 6 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT19 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T19
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT19.
+NOTE: The data set WORK.T19 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T19.
+NOTE: The data set WORK.FUSION1 has 6 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT20 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T20
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT20.
+NOTE: The data set WORK.T20 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T20.
+NOTE: The data set WORK.FUSION1 has 6 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT21 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T21
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT21.
+NOTE: The data set WORK.T21 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T21.
+NOTE: The data set WORK.FUSION1 has 6 observations and 22 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT22 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T22
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT22.
+NOTE: The data set WORK.T22 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T22.
+NOTE: The data set WORK.FUSION1 has 6 observations and 23 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT23 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T23
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT23.
+NOTE: The data set WORK.T23 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T23.
+NOTE: The data set WORK.FUSION1 has 6 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT24 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T24
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT24.
+NOTE: The data set WORK.T24 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T24.
+NOTE: The data set WORK.FUSION1 has 6 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT25 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T25
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT25.
+NOTE: The data set WORK.T25 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T25.
+NOTE: The data set WORK.FUSION1 has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT26 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T26
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT26.
+NOTE: The data set WORK.T26 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T26.
+NOTE: The data set WORK.FUSION1 has 6 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT27 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T27
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT27.
+NOTE: The data set WORK.T27 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T27.
+NOTE: The data set WORK.FUSION1 has 6 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT28 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T28
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT28.
+NOTE: The data set WORK.T28 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T28.
+NOTE: The data set WORK.FUSION1 has 6 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT29 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T29
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT29.
+NOTE: The data set WORK.T29 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T29.
+NOTE: The data set WORK.FUSION1 has 6 observations and 30 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT30 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T30
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT30.
+NOTE: The data set WORK.T30 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T30.
+NOTE: The data set WORK.FUSION1 has 6 observations and 31 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT31 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T31
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT31.
+NOTE: The data set WORK.T31 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T31.
+NOTE: The data set WORK.FUSION1 has 6 observations and 32 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT32 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T32
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT32.
+NOTE: The data set WORK.T32 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T32.
+NOTE: The data set WORK.FUSION1 has 6 observations and 33 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT33 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T33
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT33.
+NOTE: The data set WORK.T33 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T33.
+NOTE: The data set WORK.FUSION1 has 6 observations and 34 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT34 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T34
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT34.
+NOTE: The data set WORK.T34 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T34.
+NOTE: The data set WORK.FUSION1 has 6 observations and 35 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT35 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T35
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT35.
+NOTE: The data set WORK.T35 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T35.
+NOTE: The data set WORK.FUSION1 has 6 observations and 36 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT36 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T36
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT36.
+NOTE: The data set WORK.T36 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T36.
+NOTE: The data set WORK.FUSION1 has 6 observations and 37 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT37 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T37
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT37.
+NOTE: The data set WORK.T37 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T37.
+NOTE: The data set WORK.FUSION1 has 6 observations and 38 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT38 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T38
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT38.
+NOTE: The data set WORK.T38 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T38.
+NOTE: The data set WORK.FUSION1 has 6 observations and 39 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT39 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T39
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT39.
+NOTE: The data set WORK.T39 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T39.
+NOTE: The data set WORK.FUSION1 has 6 observations and 40 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT40 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T40
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT40.
+NOTE: The data set WORK.T40 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T40.
+NOTE: The data set WORK.FUSION1 has 6 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT41 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T41
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT41.
+NOTE: The data set WORK.T41 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T41.
+NOTE: The data set WORK.FUSION1 has 6 observations and 42 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT42 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T42
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT42.
+NOTE: The data set WORK.T42 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T42.
+NOTE: The data set WORK.FUSION1 has 6 observations and 43 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT43 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T43
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT43.
+NOTE: The data set WORK.T43 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T43.
+NOTE: The data set WORK.FUSION1 has 6 observations and 44 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT44 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T44
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT44.
+NOTE: The data set WORK.T44 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T44.
+NOTE: The data set WORK.FUSION1 has 6 observations and 45 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT45 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T45
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT45.
+NOTE: The data set WORK.T45 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T45.
+NOTE: The data set WORK.FUSION1 has 6 observations and 46 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT46 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T46
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT46.
+NOTE: The data set WORK.T46 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T46.
+NOTE: The data set WORK.FUSION1 has 6 observations and 47 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT47 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T47
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT47.
+NOTE: The data set WORK.T47 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T47.
+NOTE: The data set WORK.FUSION1 has 6 observations and 48 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT48 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T48
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT48.
+NOTE: The data set WORK.T48 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T48.
+NOTE: The data set WORK.FUSION1 has 6 observations and 49 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT49 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T49
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT49.
+NOTE: The data set WORK.T49 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T49.
+NOTE: The data set WORK.FUSION1 has 6 observations and 50 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT50 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T50
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT50.
+NOTE: The data set WORK.T50 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T50.
+NOTE: The data set WORK.FUSION1 has 6 observations and 51 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT51 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T51
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT51.
+NOTE: The data set WORK.T51 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T51.
+NOTE: The data set WORK.FUSION1 has 6 observations and 52 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT52 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T52
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT52.
+NOTE: The data set WORK.T52 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T52.
+NOTE: The data set WORK.FUSION1 has 6 observations and 53 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT53 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T53
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT53.
+NOTE: The data set WORK.T53 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T53.
+NOTE: The data set WORK.FUSION1 has 6 observations and 54 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT54 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T54
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT54.
+NOTE: The data set WORK.T54 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T54.
+NOTE: The data set WORK.FUSION1 has 6 observations and 55 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT55 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T55
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT55.
+NOTE: The data set WORK.T55 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T55.
+NOTE: The data set WORK.FUSION1 has 6 observations and 56 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT56 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T56
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT56.
+NOTE: The data set WORK.T56 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T56.
+NOTE: The data set WORK.FUSION1 has 6 observations and 57 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT57 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T57
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT57.
+NOTE: The data set WORK.T57 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T57.
+NOTE: The data set WORK.FUSION1 has 6 observations and 58 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT58 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T58
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT58.
+NOTE: The data set WORK.T58 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T58.
+NOTE: The data set WORK.FUSION1 has 6 observations and 59 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT59 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T59
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT59.
+NOTE: The data set WORK.T59 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T59.
+NOTE: The data set WORK.FUSION1 has 6 observations and 60 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT60 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T60
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT60.
+NOTE: The data set WORK.T60 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T60.
+NOTE: The data set WORK.FUSION1 has 6 observations and 61 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT61 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T61
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT61.
+NOTE: The data set WORK.T61 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T61.
+NOTE: The data set WORK.FUSION1 has 6 observations and 62 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT62 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T62
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT62.
+NOTE: The data set WORK.T62 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T62.
+NOTE: The data set WORK.FUSION1 has 6 observations and 63 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT63 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T63
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT63.
+NOTE: The data set WORK.T63 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T63.
+NOTE: The data set WORK.FUSION1 has 6 observations and 64 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT64 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T64
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT64.
+NOTE: The data set WORK.T64 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T64.
+NOTE: The data set WORK.FUSION1 has 6 observations and 65 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT65 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T65
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT65.
+NOTE: The data set WORK.T65 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T65.
+NOTE: The data set WORK.FUSION1 has 6 observations and 66 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT66 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T66
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT66.
+NOTE: The data set WORK.T66 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T66.
+NOTE: The data set WORK.FUSION1 has 6 observations and 67 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT67 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T67
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT67.
+NOTE: The data set WORK.T67 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T67.
+NOTE: The data set WORK.FUSION1 has 6 observations and 68 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT68 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T68
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT68.
+NOTE: The data set WORK.T68 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T68.
+NOTE: The data set WORK.FUSION1 has 6 observations and 69 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT69 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T69
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT69.
+NOTE: The data set WORK.T69 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T69.
+NOTE: The data set WORK.FUSION1 has 6 observations and 70 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT70 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T70
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT70.
+NOTE: The data set WORK.T70 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T70.
+NOTE: The data set WORK.FUSION1 has 6 observations and 71 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT71 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T71
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT71.
+NOTE: The data set WORK.T71 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T71.
+NOTE: The data set WORK.FUSION1 has 6 observations and 72 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT72 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T72
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT72.
+NOTE: The data set WORK.T72 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T72.
+NOTE: The data set WORK.FUSION1 has 6 observations and 73 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT73 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T73
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT73.
+NOTE: The data set WORK.T73 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T73.
+NOTE: The data set WORK.FUSION1 has 6 observations and 74 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT74 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T74
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT74.
+NOTE: The data set WORK.T74 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T74.
+NOTE: The data set WORK.FUSION1 has 6 observations and 75 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT75 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T75
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT75.
+NOTE: The data set WORK.T75 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T75.
+NOTE: The data set WORK.FUSION1 has 6 observations and 76 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT76 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T76
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT76.
+NOTE: The data set WORK.T76 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T76.
+NOTE: The data set WORK.FUSION1 has 6 observations and 77 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT77 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T77
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT77.
+NOTE: The data set WORK.T77 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T77.
+NOTE: The data set WORK.FUSION1 has 6 observations and 78 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT78 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T78
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT78.
+NOTE: The data set WORK.T78 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T78.
+NOTE: The data set WORK.FUSION1 has 6 observations and 79 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT79 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T79
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT79.
+NOTE: The data set WORK.T79 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T79.
+NOTE: The data set WORK.FUSION1 has 6 observations and 80 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT80 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T80
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT80.
+NOTE: The data set WORK.T80 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T80.
+NOTE: The data set WORK.FUSION1 has 6 observations and 81 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT81 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T81
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT81.
+NOTE: The data set WORK.T81 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T81.
+NOTE: The data set WORK.FUSION1 has 6 observations and 82 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT82 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T82
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT82.
+NOTE: The data set WORK.T82 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T82.
+NOTE: The data set WORK.FUSION1 has 6 observations and 83 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT83 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T83
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT83.
+NOTE: The data set WORK.T83 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T83.
+NOTE: The data set WORK.FUSION1 has 6 observations and 84 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT84 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T84
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT84.
+NOTE: The data set WORK.T84 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T84.
+NOTE: The data set WORK.FUSION1 has 6 observations and 85 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT85 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T85
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT85.
+NOTE: The data set WORK.T85 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T85.
+NOTE: The data set WORK.FUSION1 has 6 observations and 86 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT86 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T86
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT86.
+NOTE: The data set WORK.T86 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T86.
+NOTE: The data set WORK.FUSION1 has 6 observations and 87 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT87 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T87
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT87.
+NOTE: The data set WORK.T87 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T87.
+NOTE: The data set WORK.FUSION1 has 6 observations and 88 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT88 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T88
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT88.
+NOTE: The data set WORK.T88 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T88.
+NOTE: The data set WORK.FUSION1 has 6 observations and 89 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT89 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T89
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT89.
+NOTE: The data set WORK.T89 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T89.
+NOTE: The data set WORK.FUSION1 has 6 observations and 90 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT90 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T90
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT90.
+NOTE: The data set WORK.T90 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T90.
+NOTE: The data set WORK.FUSION1 has 6 observations and 91 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT91 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T91
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT91.
+NOTE: The data set WORK.T91 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T91.
+NOTE: The data set WORK.FUSION1 has 6 observations and 92 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT92 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T92
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT92.
+NOTE: The data set WORK.T92 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T92.
+NOTE: The data set WORK.FUSION1 has 6 observations and 93 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT93 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T93
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT93.
+NOTE: The data set WORK.T93 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T93.
+NOTE: The data set WORK.FUSION1 has 6 observations and 94 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT94 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T94
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT94.
+NOTE: The data set WORK.T94 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T94.
+NOTE: The data set WORK.FUSION1 has 6 observations and 95 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT95 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T95
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT95.
+NOTE: The data set WORK.T95 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T95.
+NOTE: The data set WORK.FUSION1 has 6 observations and 96 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT96 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T96
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT96.
+NOTE: The data set WORK.T96 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T96.
+NOTE: The data set WORK.FUSION1 has 6 observations and 97 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT97 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T97
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT97.
+NOTE: The data set WORK.T97 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T97.
+NOTE: The data set WORK.FUSION1 has 6 observations and 98 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.OUT98 has 5 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.T98
+
+
+NOTE: There were 5 observations read from the data set WORK.OUT98.
+NOTE: The data set WORK.T98 has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FUSION1
+
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: There were 5 observations read from the data set WORK.T98.
+NOTE: The data set WORK.FUSION1 has 6 observations and 99 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.CLASSE1SUR1
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+
+NOTE: There were 6 observations read from the data set WORK.FUSION1.
+NOTE: The data set WORK.CLASSE1SUR1 has 6 observations and 99 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.FINALSUR1
+
+
+NOTE: There were 0 observations read from the data set WORK.FINALSUR1.
+NOTE: There were 6 observations read from the data set WORK.CLASSE1SUR1.
+NOTE: The data set WORK.FINALSUR1 has 6 observations and 99 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87         /* housekeeping: clear the many small WORK tables the macro leaves behind */
+88         proc datasets lib=work kill nolist; run; quit;
+NOTE: PROC DATASETS library=WORK
+
+NOTE: Deleting WORK.FORMATS (memtype=CATALOG).
+NOTE: Deleting WORK.FORMATS (memtype=CATALOG).
+NOTE: Deleting WORK._NULL_ (memtype=DATA).
+NOTE: Deleting WORK.CLASSE1SUR1 (memtype=DATA).
+NOTE: Deleting WORK.EXTRAIT1 (memtype=DATA).
+NOTE: Deleting WORK.FINALSUR1 (memtype=DATA).
+NOTE: Deleting WORK.FUSION1 (memtype=DATA).
+NOTE: Deleting WORK.OUT1 (memtype=DATA).
+NOTE: Deleting WORK.OUT10 (memtype=DATA).
+NOTE: Deleting WORK.OUT11 (memtype=DATA).
+NOTE: Deleting WORK.OUT12 (memtype=DATA).
+NOTE: Deleting WORK.OUT13 (memtype=DATA).
+NOTE: Deleting WORK.OUT14 (memtype=DATA).
+NOTE: Deleting WORK.OUT15 (memtype=DATA).
+NOTE: Deleting WORK.OUT16 (memtype=DATA).
+NOTE: Deleting WORK.OUT17 (memtype=DATA).
+NOTE: Deleting WORK.OUT18 (memtype=DATA).
+NOTE: Deleting WORK.OUT19 (memtype=DATA).
+NOTE: Deleting WORK.OUT2 (memtype=DATA).
+NOTE: Deleting WORK.OUT20 (memtype=DATA).
+NOTE: Deleting WORK.OUT21 (memtype=DATA).
+NOTE: Deleting WORK.OUT22 (memtype=DATA).
+NOTE: Deleting WORK.OUT23 (memtype=DATA).
+NOTE: Deleting WORK.OUT24 (memtype=DATA).
+NOTE: Deleting WORK.OUT25 (memtype=DATA).
+NOTE: Deleting WORK.OUT26 (memtype=DATA).
+NOTE: Deleting WORK.OUT27 (memtype=DATA).
+NOTE: Deleting WORK.OUT28 (memtype=DATA).
+NOTE: Deleting WORK.OUT29 (memtype=DATA).
+NOTE: Deleting WORK.OUT3 (memtype=DATA).
+NOTE: Deleting WORK.OUT30 (memtype=DATA).
+NOTE: Deleting WORK.OUT31 (memtype=DATA).
+NOTE: Deleting WORK.OUT32 (memtype=DATA).
+NOTE: Deleting WORK.OUT33 (memtype=DATA).
+NOTE: Deleting WORK.OUT34 (memtype=DATA).
+NOTE: Deleting WORK.OUT35 (memtype=DATA).
+NOTE: Deleting WORK.OUT36 (memtype=DATA).
+NOTE: Deleting WORK.OUT37 (memtype=DATA).
+NOTE: Deleting WORK.OUT38 (memtype=DATA).
+NOTE: Deleting WORK.OUT39 (memtype=DATA).
+NOTE: Deleting WORK.OUT4 (memtype=DATA).
+NOTE: Deleting WORK.OUT40 (memtype=DATA).
+NOTE: Deleting WORK.OUT41 (memtype=DATA).
+NOTE: Deleting WORK.OUT42 (memtype=DATA).
+NOTE: Deleting WORK.OUT43 (memtype=DATA).
+NOTE: Deleting WORK.OUT44 (memtype=DATA).
+NOTE: Deleting WORK.OUT45 (memtype=DATA).
+NOTE: Deleting WORK.OUT46 (memtype=DATA).
+NOTE: Deleting WORK.OUT47 (memtype=DATA).
+NOTE: Deleting WORK.OUT48 (memtype=DATA).
+NOTE: Deleting WORK.OUT49 (memtype=DATA).
+NOTE: Deleting WORK.OUT5 (memtype=DATA).
+NOTE: Deleting WORK.OUT50 (memtype=DATA).
+NOTE: Deleting WORK.OUT51 (memtype=DATA).
+NOTE: Deleting WORK.OUT52 (memtype=DATA).
+NOTE: Deleting WORK.OUT53 (memtype=DATA).
+NOTE: Deleting WORK.OUT54 (memtype=DATA).
+NOTE: Deleting WORK.OUT55 (memtype=DATA).
+NOTE: Deleting WORK.OUT56 (memtype=DATA).
+NOTE: Deleting WORK.OUT57 (memtype=DATA).
+NOTE: Deleting WORK.OUT58 (memtype=DATA).
+NOTE: Deleting WORK.OUT59 (memtype=DATA).
+NOTE: Deleting WORK.OUT6 (memtype=DATA).
+NOTE: Deleting WORK.OUT60 (memtype=DATA).
+NOTE: Deleting WORK.OUT61 (memtype=DATA).
+NOTE: Deleting WORK.OUT62 (memtype=DATA).
+NOTE: Deleting WORK.OUT63 (memtype=DATA).
+NOTE: Deleting WORK.OUT64 (memtype=DATA).
+NOTE: Deleting WORK.OUT65 (memtype=DATA).
+NOTE: Deleting WORK.OUT66 (memtype=DATA).
+NOTE: Deleting WORK.OUT67 (memtype=DATA).
+NOTE: Deleting WORK.OUT68 (memtype=DATA).
+NOTE: Deleting WORK.OUT69 (memtype=DATA).
+NOTE: Deleting WORK.OUT7 (memtype=DATA).
+NOTE: Deleting WORK.OUT70 (memtype=DATA).
+NOTE: Deleting WORK.OUT71 (memtype=DATA).
+NOTE: Deleting WORK.OUT72 (memtype=DATA).
+NOTE: Deleting WORK.OUT73 (memtype=DATA).
+NOTE: Deleting WORK.OUT74 (memtype=DATA).
+NOTE: Deleting WORK.OUT75 (memtype=DATA).
+NOTE: Deleting WORK.OUT76 (memtype=DATA).
+NOTE: Deleting WORK.OUT77 (memtype=DATA).
+NOTE: Deleting WORK.OUT78 (memtype=DATA).
+NOTE: Deleting WORK.OUT79 (memtype=DATA).
+NOTE: Deleting WORK.OUT8 (memtype=DATA).
+NOTE: Deleting WORK.OUT80 (memtype=DATA).
+NOTE: Deleting WORK.OUT81 (memtype=DATA).
+NOTE: Deleting WORK.OUT82 (memtype=DATA).
+NOTE: Deleting WORK.OUT83 (memtype=DATA).
+NOTE: Deleting WORK.OUT84 (memtype=DATA).
+NOTE: Deleting WORK.OUT85 (memtype=DATA).
+NOTE: Deleting WORK.OUT86 (memtype=DATA).
+NOTE: Deleting WORK.OUT87 (memtype=DATA).
+NOTE: Deleting WORK.OUT88 (memtype=DATA).
+NOTE: Deleting WORK.OUT89 (memtype=DATA).
+NOTE: Deleting WORK.OUT9 (memtype=DATA).
+NOTE: Deleting WORK.OUT90 (memtype=DATA).
+NOTE: Deleting WORK.OUT91 (memtype=DATA).
+NOTE: Deleting WORK.OUT92 (memtype=DATA).
+NOTE: Deleting WORK.OUT93 (memtype=DATA).
+NOTE: Deleting WORK.OUT94 (memtype=DATA).
+NOTE: Deleting WORK.OUT95 (memtype=DATA).
+NOTE: Deleting WORK.OUT96 (memtype=DATA).
+NOTE: Deleting WORK.OUT97 (memtype=DATA).
+NOTE: Deleting WORK.OUT98 (memtype=DATA).
+NOTE: Deleting WORK.T1 (memtype=DATA).
+NOTE: Deleting WORK.T10 (memtype=DATA).
+NOTE: Deleting WORK.T11 (memtype=DATA).
+NOTE: Deleting WORK.T12 (memtype=DATA).
+NOTE: Deleting WORK.T13 (memtype=DATA).
+NOTE: Deleting WORK.T14 (memtype=DATA).
+NOTE: Deleting WORK.T15 (memtype=DATA).
+NOTE: Deleting WORK.T16 (memtype=DATA).
+NOTE: Deleting WORK.T17 (memtype=DATA).
+NOTE: Deleting WORK.T18 (memtype=DATA).
+NOTE: Deleting WORK.T19 (memtype=DATA).
+NOTE: Deleting WORK.T2 (memtype=DATA).
+NOTE: Deleting WORK.T20 (memtype=DATA).
+NOTE: Deleting WORK.T21 (memtype=DATA).
+NOTE: Deleting WORK.T22 (memtype=DATA).
+NOTE: Deleting WORK.T23 (memtype=DATA).
+NOTE: Deleting WORK.T24 (memtype=DATA).
+NOTE: Deleting WORK.T25 (memtype=DATA).
+NOTE: Deleting WORK.T26 (memtype=DATA).
+NOTE: Deleting WORK.T27 (memtype=DATA).
+NOTE: Deleting WORK.T28 (memtype=DATA).
+NOTE: Deleting WORK.T29 (memtype=DATA).
+NOTE: Deleting WORK.T3 (memtype=DATA).
+NOTE: Deleting WORK.T30 (memtype=DATA).
+NOTE: Deleting WORK.T31 (memtype=DATA).
+NOTE: Deleting WORK.T32 (memtype=DATA).
+NOTE: Deleting WORK.T33 (memtype=DATA).
+NOTE: Deleting WORK.T34 (memtype=DATA).
+NOTE: Deleting WORK.T35 (memtype=DATA).
+NOTE: Deleting WORK.T36 (memtype=DATA).
+NOTE: Deleting WORK.T37 (memtype=DATA).
+NOTE: Deleting WORK.T38 (memtype=DATA).
+NOTE: Deleting WORK.T39 (memtype=DATA).
+NOTE: Deleting WORK.T4 (memtype=DATA).
+NOTE: Deleting WORK.T40 (memtype=DATA).
+NOTE: Deleting WORK.T41 (memtype=DATA).
+NOTE: Deleting WORK.T42 (memtype=DATA).
+NOTE: Deleting WORK.T43 (memtype=DATA).
+NOTE: Deleting WORK.T44 (memtype=DATA).
+NOTE: Deleting WORK.T45 (memtype=DATA).
+NOTE: Deleting WORK.T46 (memtype=DATA).
+NOTE: Deleting WORK.T47 (memtype=DATA).
+NOTE: Deleting WORK.T48 (memtype=DATA).
+NOTE: Deleting WORK.T49 (memtype=DATA).
+NOTE: Deleting WORK.T5 (memtype=DATA).
+NOTE: Deleting WORK.T50 (memtype=DATA).
+NOTE: Deleting WORK.T51 (memtype=DATA).
+NOTE: Deleting WORK.T52 (memtype=DATA).
+NOTE: Deleting WORK.T53 (memtype=DATA).
+NOTE: Deleting WORK.T54 (memtype=DATA).
+NOTE: Deleting WORK.T55 (memtype=DATA).
+NOTE: Deleting WORK.T56 (memtype=DATA).
+NOTE: Deleting WORK.T57 (memtype=DATA).
+NOTE: Deleting WORK.T58 (memtype=DATA).
+NOTE: Deleting WORK.T59 (memtype=DATA).
+NOTE: Deleting WORK.T6 (memtype=DATA).
+NOTE: Deleting WORK.T60 (memtype=DATA).
+NOTE: Deleting WORK.T61 (memtype=DATA).
+NOTE: Deleting WORK.T62 (memtype=DATA).
+NOTE: Deleting WORK.T63 (memtype=DATA).
+NOTE: Deleting WORK.T64 (memtype=DATA).
+NOTE: Deleting WORK.T65 (memtype=DATA).
+NOTE: Deleting WORK.T66 (memtype=DATA).
+NOTE: Deleting WORK.T67 (memtype=DATA).
+NOTE: Deleting WORK.T68 (memtype=DATA).
+NOTE: Deleting WORK.T69 (memtype=DATA).
+NOTE: Deleting WORK.T7 (memtype=DATA).
+NOTE: Deleting WORK.T70 (memtype=DATA).
+NOTE: Deleting WORK.T71 (memtype=DATA).
+NOTE: Deleting WORK.T72 (memtype=DATA).
+NOTE: Deleting WORK.T73 (memtype=DATA).
+NOTE: Deleting WORK.T74 (memtype=DATA).
+NOTE: Deleting WORK.T75 (memtype=DATA).
+NOTE: Deleting WORK.T76 (memtype=DATA).
+NOTE: Deleting WORK.T77 (memtype=DATA).
+NOTE: Deleting WORK.T78 (memtype=DATA).
+NOTE: Deleting WORK.T79 (memtype=DATA).
+NOTE: Deleting WORK.T8 (memtype=DATA).
+NOTE: Deleting WORK.T80 (memtype=DATA).
+NOTE: Deleting WORK.T81 (memtype=DATA).
+NOTE: Deleting WORK.T82 (memtype=DATA).
+NOTE: Deleting WORK.T83 (memtype=DATA).
+NOTE: Deleting WORK.T84 (memtype=DATA).
+NOTE: Deleting WORK.T85 (memtype=DATA).
+NOTE: Deleting WORK.T86 (memtype=DATA).
+NOTE: Deleting WORK.T87 (memtype=DATA).
+NOTE: Deleting WORK.T88 (memtype=DATA).
+NOTE: Deleting WORK.T89 (memtype=DATA).
+NOTE: Deleting WORK.T9 (memtype=DATA).
+NOTE: Deleting WORK.T90 (memtype=DATA).
+NOTE: Deleting WORK.T91 (memtype=DATA).
+NOTE: Deleting WORK.T92 (memtype=DATA).
+NOTE: Deleting WORK.T93 (memtype=DATA).
+NOTE: Deleting WORK.T94 (memtype=DATA).
+NOTE: Deleting WORK.T95 (memtype=DATA).
+NOTE: Deleting WORK.T96 (memtype=DATA).
+NOTE: Deleting WORK.T97 (memtype=DATA).
+NOTE: Deleting WORK.T98 (memtype=DATA).

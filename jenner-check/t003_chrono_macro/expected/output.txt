@@ -1,0 +1,1151 @@
+                                                        ensemble                  03:59 Thursday, December 3, 2026     1
+
+                                                   The FREQ Procedure
+
+                                              cr1    Frequency     Percent
+                                              ----------------------------
+                                                0        2594      100.00
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     2
+
+                                                   The FREQ Procedure
+
+                                              cr2    Frequency     Percent
+                                              ----------------------------
+                                                0        2594      100.00
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     3
+
+                                                   The FREQ Procedure
+
+                                              cr3    Frequency     Percent
+                                              ----------------------------
+                                                0        2594      100.00
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     4
+
+                                                   The FREQ Procedure
+
+                                              cr4    Frequency     Percent
+                                              ----------------------------
+                                                0        2594      100.00
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     5
+
+                                                   The FREQ Procedure
+
+                                              cr5    Frequency     Percent
+                                              ----------------------------
+                                                0        2594      100.00
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     6
+
+                                                   The FREQ Procedure
+
+                                              cr6    Frequency     Percent
+                                              ----------------------------
+                                                0        2594      100.00
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     7
+
+                                                   The FREQ Procedure
+
+                                              cr7    Frequency     Percent
+                                              ----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     8
+
+                                                   The FREQ Procedure
+
+                                              cr8    Frequency     Percent
+                                              ----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026     9
+
+                                                   The FREQ Procedure
+
+                                              cr9    Frequency     Percent
+                                              ----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    10
+
+                                                   The FREQ Procedure
+
+                                             cr10    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    11
+
+                                                   The FREQ Procedure
+
+                                             cr11    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    12
+
+                                                   The FREQ Procedure
+
+                                             cr12    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    13
+
+                                                   The FREQ Procedure
+
+                                             cr13    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    14
+
+                                                   The FREQ Procedure
+
+                                             cr14    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    15
+
+                                                   The FREQ Procedure
+
+                                             cr15    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    16
+
+                                                   The FREQ Procedure
+
+                                             cr16    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    17
+
+                                                   The FREQ Procedure
+
+                                             cr17    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    18
+
+                                                   The FREQ Procedure
+
+                                             cr18    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    19
+
+                                                   The FREQ Procedure
+
+                                             cr19    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    20
+
+                                                   The FREQ Procedure
+
+                                             cr20    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    21
+
+                                                   The FREQ Procedure
+
+                                             cr21    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    22
+
+                                                   The FREQ Procedure
+
+                                             cr22    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    23
+
+                                                   The FREQ Procedure
+
+                                             cr23    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    24
+
+                                                   The FREQ Procedure
+
+                                             cr24    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    25
+
+                                                   The FREQ Procedure
+
+                                             cr25    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    26
+
+                                                   The FREQ Procedure
+
+                                             cr26    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    27
+
+                                                   The FREQ Procedure
+
+                                             cr27    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    28
+
+                                                   The FREQ Procedure
+
+                                             cr28    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    29
+
+                                                   The FREQ Procedure
+
+                                             cr29    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    30
+
+                                                   The FREQ Procedure
+
+                                             cr30    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    31
+
+                                                   The FREQ Procedure
+
+                                             cr31    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    32
+
+                                                   The FREQ Procedure
+
+                                             cr32    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    33
+
+                                                   The FREQ Procedure
+
+                                             cr33    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    34
+
+                                                   The FREQ Procedure
+
+                                             cr34    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    35
+
+                                                   The FREQ Procedure
+
+                                             cr35    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    36
+
+                                                   The FREQ Procedure
+
+                                             cr36    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    37
+
+                                                   The FREQ Procedure
+
+                                             cr37    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    38
+
+                                                   The FREQ Procedure
+
+                                             cr38    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    39
+
+                                                   The FREQ Procedure
+
+                                             cr39    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    40
+
+                                                   The FREQ Procedure
+
+                                             cr40    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    41
+
+                                                   The FREQ Procedure
+
+                                             cr41    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    42
+
+                                                   The FREQ Procedure
+
+                                             cr42    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    43
+
+                                                   The FREQ Procedure
+
+                                             cr43    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    44
+
+                                                   The FREQ Procedure
+
+                                             cr44    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    45
+
+                                                   The FREQ Procedure
+
+                                             cr45    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    46
+
+                                                   The FREQ Procedure
+
+                                             cr46    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    47
+
+                                                   The FREQ Procedure
+
+                                             cr47    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    48
+
+                                                   The FREQ Procedure
+
+                                             cr48    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    49
+
+                                                   The FREQ Procedure
+
+                                             cr49    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    50
+
+                                                   The FREQ Procedure
+
+                                             cr50    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    51
+
+                                                   The FREQ Procedure
+
+                                             cr51    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    52
+
+                                                   The FREQ Procedure
+
+                                             cr52    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    53
+
+                                                   The FREQ Procedure
+
+                                             cr53    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    54
+
+                                                   The FREQ Procedure
+
+                                             cr54    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    55
+
+                                                   The FREQ Procedure
+
+                                             cr55    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    56
+
+                                                   The FREQ Procedure
+
+                                             cr56    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    57
+
+                                                   The FREQ Procedure
+
+                                             cr57    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    58
+
+                                                   The FREQ Procedure
+
+                                             cr58    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    59
+
+                                                   The FREQ Procedure
+
+                                             cr59    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    60
+
+                                                   The FREQ Procedure
+
+                                             cr60    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    61
+
+                                                   The FREQ Procedure
+
+                                             cr61    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    62
+
+                                                   The FREQ Procedure
+
+                                             cr62    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    63
+
+                                                   The FREQ Procedure
+
+                                             cr63    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    64
+
+                                                   The FREQ Procedure
+
+                                             cr64    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    65
+
+                                                   The FREQ Procedure
+
+                                             cr65    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    66
+
+                                                   The FREQ Procedure
+
+                                             cr66    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    67
+
+                                                   The FREQ Procedure
+
+                                             cr67    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    68
+
+                                                   The FREQ Procedure
+
+                                             cr68    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    69
+
+                                                   The FREQ Procedure
+
+                                             cr69    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    70
+
+                                                   The FREQ Procedure
+
+                                             cr70    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    71
+
+                                                   The FREQ Procedure
+
+                                             cr71    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    72
+
+                                                   The FREQ Procedure
+
+                                             cr72    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    73
+
+                                                   The FREQ Procedure
+
+                                             cr73    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    74
+
+                                                   The FREQ Procedure
+
+                                             cr74    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    75
+
+                                                   The FREQ Procedure
+
+                                             cr75    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    76
+
+                                                   The FREQ Procedure
+
+                                             cr76    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    77
+
+                                                   The FREQ Procedure
+
+                                             cr77    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    78
+
+                                                   The FREQ Procedure
+
+                                             cr78    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    79
+
+                                                   The FREQ Procedure
+
+                                             cr79    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    80
+
+                                                   The FREQ Procedure
+
+                                             cr80    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    81
+
+                                                   The FREQ Procedure
+
+                                             cr81    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    82
+
+                                                   The FREQ Procedure
+
+                                             cr82    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    83
+
+                                                   The FREQ Procedure
+
+                                             cr83    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    84
+
+                                                   The FREQ Procedure
+
+                                             cr84    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    85
+
+                                                   The FREQ Procedure
+
+                                             cr85    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    86
+
+                                                   The FREQ Procedure
+
+                                             cr86    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    87
+
+                                                   The FREQ Procedure
+
+                                             cr87    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    88
+
+                                                   The FREQ Procedure
+
+                                             cr88    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    89
+
+                                                   The FREQ Procedure
+
+                                             cr89    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    90
+
+                                                   The FREQ Procedure
+
+                                             cr90    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    91
+
+                                                   The FREQ Procedure
+
+                                             cr91    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    92
+
+                                                   The FREQ Procedure
+
+                                             cr92    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    93
+
+                                                   The FREQ Procedure
+
+                                             cr93    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    94
+
+                                                   The FREQ Procedure
+
+                                             cr94    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    95
+
+                                                   The FREQ Procedure
+
+                                             cr95    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    96
+
+                                                   The FREQ Procedure
+
+                                             cr96    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    97
+
+                                                   The FREQ Procedure
+
+                                             cr97    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71
+
+                                                        ensemble                  03:59 Thursday, December 3, 2026    98
+
+                                                   The FREQ Procedure
+
+                                             cr98    Frequency     Percent
+                                             -----------------------------
+                                                1         637       24.56
+                                                2         318       12.26
+                                                3         672       25.91
+                                                4         326       12.57
+                                                5         641       24.71

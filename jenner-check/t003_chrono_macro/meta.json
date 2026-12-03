@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_chrono_macro",
+  "source_file": "Creation typologie comparable_ACM_CAH.sas",
+  "source_blob_sha": "2d39ae434f085c943a6af90c2bf453a9754f249f",
+  "source_commit": "0ba02f9ba830b41ac345f9fd702ecb79dd76ff91",
+  "notes": "The %chrono macro and sit1b_f format (lines 835-889), called once with N=1 on an invented 40-row classified table; a final PROC DATASETS clears the WORK tables the macro creates."
+}
