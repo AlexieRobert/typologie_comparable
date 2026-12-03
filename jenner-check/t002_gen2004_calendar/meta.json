@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_gen2004_calendar",
+  "source_file": "Creation typologie comparable_ACM_CAH.sas",
+  "source_blob_sha": "2d39ae434f085c943a6af90c2bf453a9754f249f",
+  "source_commit": "0ba02f9ba830b41ac345f9fd702ecb79dd76ff91",
+  "notes": "Generation 2004 block: splits employment sequences at up to two contract changes and builds the monthly calendar (preparation04, calcontrat04, calendar04_7). Source lines 299-434 copied verbatim (re-encoded to UTF-8); input tables replaced by invented rows in autoexec.sas."
+}

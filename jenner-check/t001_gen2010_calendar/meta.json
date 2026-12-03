@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_gen2010_calendar",
+  "source_file": "Creation typologie comparable_ACM_CAH.sas",
+  "source_blob_sha": "2d39ae434f085c943a6af90c2bf453a9754f249f",
+  "source_commit": "0ba02f9ba830b41ac345f9fd702ecb79dd76ff91",
+  "notes": "Generation 2010 block: splits employment sequences at contract changes and builds the monthly calendar (preparation10, calcontrat10, calendar10_7). Source lines 441-625 of the program, copied verbatim (re-encoded latin1 to UTF-8); the input tables g107seqcomp / g107indcomp are replaced by 7 and 4 invented rows created in autoexec.sas."
+}

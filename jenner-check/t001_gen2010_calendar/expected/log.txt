@@ -1,0 +1,293 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for the Generation 2010 input tables (the real ones are survey microdata) */
+4          libname baseentree "." ;
+NOTE: Library BASEENTREE assigned path=..
+5          libname basesortie "." ;
+NOTE: Library BASESORTIE assigned path=..
+6
+7          data baseentree.g107seqcomp ;
+8            length ident $ 8 cal stat_emb stat_fin stat_13 stat_15 $ 2 ;
+9            input ident $ nseq debut fin duree stat_emb $ stat_fin $ cal $ stat_13 $ stat_15 $ idnc_13 idnc_15 idnc_17 ;
+10           datalines ;
+18         ;
+19         run ;
+NOTE: DATA BASEENTREE.G107SEQCOMP
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set BASEENTREE.G107SEQCOMP has 7 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         data baseentree.g107indcomp ;
+22           length ident $ 8 mois1-mois98 $ 4 ;
+23           array mois(98) mois1-mois98 ;
+24           input ident $ emp1 emp2 other $ ;
+25           do i = 1 to 98 ;
+26             if i >= emp1 and i <= emp2 then mois(i) = "01" ;
+27             else mois(i) = other ;
+28           end ;
+29           drop i emp1 emp2 other ;
+30           datalines ;
+35         ;
+36         run ;
+NOTE: DATA BASEENTREE.G107INDCOMP
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set BASEENTREE.G107INDCOMP has 4 observations and 99 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+37
+38         data emplois10 ; set baseentree.g107seqcomp; run ;
+NOTE: DATA WORK.EMPLOIS10
+
+
+NOTE: There were 7 observations read from the data set BASEENTREE.G107SEQCOMP.
+NOTE: The data set WORK.EMPLOIS10 has 7 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39
+40         /* Division des séquences si il y a eu des changements de contrats au cours de la séquence */
+41         data preparation10 ;
+42
+43         set emplois10
+44                     (keep =  IDENT NSEQ debut fin  duree stat_emb stat_fin
+45                             cal stat_13 stat_15 idnc_13 idnc_15 idnc_17 ) ;
+46
+47         length statcal st_inter $ 2 dad daf durcal datchgt1 datchgt2 datchgt3 3. ;
+48
+49         /* IDNC est la date de changement en cours de séquence. idnc_13: si changement (DANS UNE MEME SEQUENCE) a eu lieu
+50         pendant l'enquête à 3 ans. idnc_15: changement a eu lieu pendant la 2e vague. idnc_17 idem.
+51         idnc peut être vide quand il n'y a eu aucun changement, dans ce cas pas de division de séquence.
+52         Une séquence peut être au maximum divisée en trois.
+53         Dans le cas le plus compliqué on prend stat_15 quand on n'a pas stat_fin. */
+54
+55
+56         if (cal ="20") then stat_emb = '16' ;
+57         if (cal ="20") then stat_fin = '16' ;
+58
+59         idnct = (idnc_13 ne .)+(idnc_15 ne .)+(idnc_17 ne .) ;
+60
+61         debut=1*debut ;
+62         fin=1*fin ;
+63         checktime=fin-debut+1 ;
+64
+65         datchgt1 = . ;
+66         datchgt2 = . ;
+67         datchgt3 = . ;
+68         st_inter = '00' ;
+69
+70         if idnct = 3 then do ;  datchgt1 = idnc_13 ; datchgt2 = idnc_15 ;  datchgt3 = idnc_17 ; st_inter1 = stat_13 ; st_inter2 = stat_15 ; end ;
+71         if idnct = 2 and idnc_13 ne . and idnc_15 ne . then do ;  datchgt1 = idnc_13 ; datchgt2 = idnc_15 ;  st_inter1 = stat_13 ; end ;
+72         if idnct = 2 and idnc_15 ne . and idnc_17 ne . then do ;  datchgt1 = idnc_15 ; datchgt2 = idnc_17 ;  st_inter1 = stat_15 ; end ;
+73         if idnct = 2 and idnc_13 ne . and idnc_17 ne . then do ;  datchgt1 = idnc_13 ; datchgt2 = idnc_17 ;  st_inter1 = stat_15 ; end ;
+74         if idnct = 1 then datchgt1 = max(1*idnc_13,1*idnc_15,1*idnc_17) ;
+75
+76         if datchgt1<=debut then datchgt1=debut+1 ;
+77
+78         if idnct = 3 then do ;
+79
+80             dad=debut;
+81             daf=datchgt1 - 1 ;
+82             statcal=put(input(stat_emb,2.),z2.) ;
+83             durcal = daf - dad + 1 ;
+84             output ;
+85
+86             dad=datchgt1 ;
+87             daf=datchgt2 - 1  ;
+88             statcal=put(input(st_inter1,2.),z2.) ;
+89             durcal = daf - dad + 1 ;
+90             output ;
+91
+92         	dad=datchgt2 ;
+93             daf=datchgt3 - 1  ;
+94             statcal=put(input(st_inter2,2.),z2.) ;
+95             durcal = daf - dad + 1 ;
+96             output ;
+97
+98             dad=datchgt3 ;
+99             daf=fin  ;
+100            statcal=put(input(stat_fin,2.),z2.) ;
+101            durcal = daf - dad + 1 ;
+102            output ;
+103
+104        end ;
+105
+106        if idnct = 2 then do ;
+107
+108            dad=debut;
+109            daf=datchgt1 - 1 ;
+110            statcal=put(input(stat_emb,2.),z2.) ;
+111            durcal = daf - dad + 1 ;
+112            output ;
+113
+114            dad=datchgt1 ;
+115            daf=datchgt2 - 1  ;
+116            statcal=put(input(st_inter1,2.),z2.) ;
+117            durcal = daf - dad + 1 ;
+118            output ;
+119
+120            dad=datchgt2 ;
+121            daf=fin  ;
+122            statcal=put(input(stat_fin,2.),z2.) ;
+123            durcal = daf - dad + 1 ;
+124            output ;
+125
+126        end ;
+127
+128
+129        if idnct = 1 then do ;
+130
+131            dad=debut;
+132            daf=datchgt1 - 1 ;
+133            statcal=put(input(stat_emb,2.),z2.) ;
+134            durcal = daf - dad + 1 ;
+135            output ;
+136
+137            dad=datchgt1 ;
+138            daf=fin  ;
+139            statcal=put(input(stat_fin,2.),z2.) ;
+140            durcal = daf - dad + 1 ;
+141            output ;
+142
+143        end ;
+144
+145
+146        if idnct = 0 then do ;
+147
+148            dad=debut ;
+149            daf=fin ;
+150            statcal=put(input(stat_fin,2.),z2.) ;
+151            durcal = daf - dad + 1 ;
+152            output ;
+153
+154        end ;
+155        run ;
+NOTE: DATA WORK.PREPARATION10
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 74:45   1 at 74:55
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      4 at 76:12
+
+NOTE: There were 7 observations read from the data set WORK.EMPLOIS10.
+NOTE: The data set WORK.PREPARATION10 has 13 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156
+157        /* vérification au cas où : */
+158        data preparation10 ; set preparation10 ;
+159        if durcal<=0 then delete ;
+160        run ;
+NOTE: DATA WORK.PREPARATION10
+
+
+NOTE: There were 13 observations read from the data set WORK.PREPARATION10.
+NOTE: The data set WORK.PREPARATION10 has 13 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+161
+162        /* Complétion du calendrier avec les situations d'emploi */
+163        proc sort data=preparation10 ; by ident dad ; run ;
+NOTE: PROC SORT data=WORK.PREPARATION10
+
+NOTE: There were 13 observations read from the data set WORK.PREPARATION10.
+NOTE: The data set WORK.PREPARATION10 has 13 observations and 25 variables.
+NOTE: PROC SORT statement used.
+164
+165        data calcontrat10 (keep=ident mm1-mm98 m1-m98) ;
+166        set preparation10 ;
+167        by ident dad ;
+168
+169        length m1-m98 $2 mm1-mm98 3. ;
+170
+171        array m(98) m1-m98 ;
+172        array mm(98) mm1-mm98 ;
+173
+174        retain m1-m98 mm1-mm98 ;
+175
+176        if first.ident then do ;
+177                do i=1 to 98 ;
+178                m(i)="" ; mm(i) = . ;
+179                end ;
+180        end ;
+181
+182        do i=dad to daf ;
+183
+184              	m(i)=statcal ;
+185
+186                if m(i) in ('01','03','04')                            then mm(i) = 1 ; /*EDI*/
+187                if m(i) not in ('01','03','04','06', '08','')          then mm(i) = 2 ; /*EDD hors alternance*/
+188                if m(i) in ('06')                                      then mm(i) = 3 ; /*Apprentissage*/
+189                if m(i) in ('08')                                      then mm(i) = 4 ; /*Contrat Pro*/
+190        end ;
+191
+192        drop i  ;
+193        if last.ident then output ;
+194        run ;
+NOTE: DATA WORK.CALCONTRAT10
+
+
+NOTE: There were 13 observations read from the data set WORK.PREPARATION10.
+NOTE: The data set WORK.CALCONTRAT10 has 3 observations and 197 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+195
+196        /* Complétion du calendrier avec les situations autre que de l'emploi */
+197        proc sort data=calcontrat10 ; by ident ; run ;
+NOTE: PROC SORT data=WORK.CALCONTRAT10
+
+NOTE: There were 3 observations read from the data set WORK.CALCONTRAT10.
+NOTE: The data set WORK.CALCONTRAT10 has 3 observations and 197 variables.
+NOTE: PROC SORT statement used.
+198        proc sort data=baseentree.g107indcomp ; by ident ; run ;
+NOTE: PROC SORT data=BASEENTREE.G107INDCOMP
+
+NOTE: There were 4 observations read from the data set BASEENTREE.G107INDCOMP.
+NOTE: The data set BASEENTREE.G107INDCOMP has 4 observations and 99 variables.
+NOTE: PROC SORT statement used.
+199
+200        data /*basesortie.*/calendar10_7 ;
+201        merge baseentree.g107indcomp (in=a) calcontrat10 ; by ident ; if a ;
+202
+203        length c1-c98 3. ;
+204
+205        array c(98) c1-c98 ;
+206        array m(98) m1-m98 ;
+207        array mm(98) mm1-mm98 ;
+208        array mois(98) mois1-mois98 ;
+209
+210        do i=1 to 98 ;
+211        c(i)=0 ;
+212        if mm(i) ne . then c(i)=mm(i) ;
+213        if substr(mois(i),1,2) in ('05','06','11','12','21')                  then c(i) = 7 ; /*chomage ou vacances*/
+214        if substr(mois(i),1,2) in ('07','08','13','14')                       then c(i) = 8 ; /*inactivité*/
+215        if substr(mois(i),1,2) in ('09','10','15','16')                       then c(i) = 6 ; /*formations */
+216        if substr(mois(i),1,2) in ('17','18')                                 then c(i) = 5 ; /*repr etudes */
+217        end ;
+218
+219        if ident in ("N0000386") then delete ;
+220        gener="10" ;
+221        identif="10"!!ident ;
+222        run ;
+NOTE: DATA WORK.CALENDAR10_7
+
+
+NOTE: There were 4 observations read from the data set BASEENTREE.G107INDCOMP.
+NOTE: There were 3 observations read from the data set WORK.CALCONTRAT10.
+NOTE: The data set WORK.CALENDAR10_7 has 3 observations and 396 variables.
+NOTE: DATA elapsed:
+  wall  0.04 seconds
+  cpu   0.04 seconds
